@@ -28,6 +28,7 @@
   --wrap:1120px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--navy);color:var(--cream);font:400 1.0625rem/1.6 var(--f-body)}
 a{color:inherit}
@@ -176,7 +177,8 @@ footer p{max-width:80ch}
     <nav aria-label="Sections">
       <a href="#made">Made in the club</a>
       <a href="#discord">Discord</a>
-      <a href="#join">Join</a>
+      <!-- Join comes back with the section below, once the Discord invite link is known -->
+      <a href="#join" hidden>Join</a>
     </nav>
   </div>
 </header>
@@ -190,8 +192,8 @@ footer p{max-width:80ch}
         <p class="lede">A World of Warcraft guild that has been at it since 2016. We play, we talk nonsense on Discord, and now and then one of us builds something the rest of Azeroth can use too.</p>
         <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="actions">
-          <a class="btn btn-sun" href="#join">Join the Discord</a>
-          <a class="btn btn-ghost" href="#made">See what we made</a>
+          <a class="btn btn-sun" href="#made">See what we made</a>
+          <a class="btn btn-ghost" href="https://tabard.happyfanclub.fun/" target="_blank" rel="noopener">Design a tabard</a>
         </div>
       </div>
       <div class="fan-stage">
@@ -291,7 +293,8 @@ footer p{max-width:80ch}
     </div>
   </section>
 
-  <section class="sec" id="join" aria-labelledby="join-h">
+  <!-- Hidden until the facts are known: realm and faction, when we play, who to whisper, the Discord invite link. Then also: the Join link in the nav and a "Join the Discord" button in the hero. -->
+  <section class="sec" id="join" aria-labelledby="join-h" hidden>
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">JOIN</span>
