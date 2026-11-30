@@ -125,6 +125,33 @@ a.addon:hover h3{color:var(--coral)}
 .invite h3{font:400 1.5rem/1.1 var(--f-display)}
 .invite p{color:var(--soft)}
 
+/* logs page (tomuchsweat.html): the fan at full speed, a sweat meter at zero, parses in the familiar quality colours */
+.fan-fast .blades{animation-duration:.45s}
+.sweat{display:flex;flex-direction:column;gap:8px;max-width:26rem}
+.sweat-top{display:flex;justify-content:space-between;font:400 .85rem/1 var(--f-display);letter-spacing:.12em;color:var(--teal)}
+.sweat-top b{font-weight:400;color:var(--cream)}
+.sweat-bar{height:14px;border-radius:999px;background:var(--navy-deep);border:2px solid var(--line);overflow:hidden}
+.sweat-bar i{display:block;width:0;height:100%;background:var(--coral)}
+.sweat p{color:var(--soft);font-size:.95rem}
+#parses .tag{background:var(--coral)}
+#combatlog .tag{background:var(--teal)}
+#combatlog{background:var(--navy-deep)}
+.parse-scroll{overflow-x:auto}
+.parses{width:100%;border-collapse:collapse;min-width:32rem}
+.parses th,.parses td{text-align:left;padding:14px 12px;border-bottom:2px solid var(--line);vertical-align:middle}
+.parses thead th{font:400 .8rem/1.2 var(--f-display);letter-spacing:.1em;color:var(--sun)}
+.parses tbody th{font-weight:800}
+.parses td{color:var(--soft)}
+.parses td:last-child,.parses thead th:last-child{text-align:right;width:6rem}
+.parse{display:inline-block;min-width:3.2rem;text-align:center;font:400 1rem/1 var(--f-display);padding:8px 10px;border-radius:8px;background:var(--navy-deep)}
+.p-grey{color:#9D9D9D}
+.p-green{color:#1EFF00}
+.p-orange{color:#FF8000}
+.p-gold{color:#E5CC80}
+.combatlog{list-style:none;margin:0;padding:20px 22px;display:flex;flex-direction:column;gap:10px;background:var(--navy);border:2px solid var(--line);border-radius:14px;font:600 .95rem/1.5 var(--f-mono)}
+.combatlog li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.combatlog time{color:var(--sun)}
+
 footer{background:var(--navy-deep);border-top:4px solid var(--navy-lift)}
 footer .wrap{display:flex;flex-direction:column;gap:12px;padding-block:32px 40px;color:var(--soft);font-size:.9rem}
 footer .foot-name{font:400 1rem/1 var(--f-display);color:var(--cream);letter-spacing:.04em}
@@ -144,6 +171,7 @@ footer p{max-width:80ch}
   .addon{grid-template-columns:minmax(0,1fr)}
   .addon .where{grid-row:auto;grid-column:1}
   .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .combatlog li{grid-template-columns:minmax(0,1fr);gap:0}
   .feature,.invite{padding:22px;box-shadow:7px 7px 0 var(--coral)}
   .invite{box-shadow:7px 7px 0 var(--sun)}
 }

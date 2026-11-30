@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Logs · Happy Fan Club</title>
+<meta name="description" content="The raid logs of Happy Fan Club. There are none: we are a fan club, we keep things cool. What we track instead, and how to join.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="site.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="blade" d="M 256 236 C 214 196 206 112 246 54 C 306 66 326 170 278 234 Z" stroke="#13294B" stroke-width="10" stroke-linejoin="round"/>
+    <g id="face" fill="#13294B">
+      <circle cx="212" cy="236" r="11"/>
+      <circle cx="212" cy="276" r="11"/>
+      <path d="M 236 214 L 258 214 A 42 42 0 0 1 258 298 L 236 298 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Happy Fan Club, to the homepage">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <circle cx="256" cy="256" r="250" fill="#FFF4D6"/>
+        <use href="#blade" fill="#FF6B6B"/>
+        <use href="#blade" fill="#FFD23F" transform="rotate(120 256 256)"/>
+        <use href="#blade" fill="#5EEAD4" transform="rotate(240 256 256)"/>
+        <circle cx="256" cy="256" r="85" fill="#FFF4D6" stroke="#13294B" stroke-width="13"/>
+        <use href="#face"/>
+      </svg>
+      <span>Happy Fan Club</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="./#made">Made in the club</a>
+      <a href="./#discord">Discord</a>
+      <a href="./#join">Join</a>
+      <a href="recruitment.html">Recruitment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- The "logs" page: guild sites ask where the raid logs are, and this guild does not keep any. Linked from the guild's profile, not from the menu. -->
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="est">RAID LOGS</p>
+        <h1>No sweat here</h1>
+        <p class="lede">You came looking for our logs. We don't keep any. We are a fan club, and a fan has one job: keeping everybody cool.</p>
+        <div class="sweat" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Sweat level">
+          <div class="sweat-top"><span>SWEAT LEVEL</span><b>0%</b></div>
+          <div class="sweat-bar"><i></i></div>
+          <p>Fan speed: maximum</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-sun" href="https://discord.gg/KnbXkrsn2S" target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn btn-ghost" href="#parses">Show me the parses</a>
+        </div>
+      </div>
+      <div class="fan-stage">
+        <svg class="fan fan-fast" viewBox="0 0 512 512" role="img" aria-label="The Happy Fan spinning at full speed, so nobody breaks a sweat">
+          <g class="blades">
+            <use href="#blade" fill="#FF6B6B"/>
+            <use href="#blade" fill="#FFD23F" transform="rotate(120 256 256)"/>
+            <use href="#blade" fill="#5EEAD4" transform="rotate(240 256 256)"/>
+          </g>
+          <circle cx="256" cy="256" r="85" fill="#FFF4D6" stroke="#13294B" stroke-width="13"/>
+          <use href="#face"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <p>NO LOGS ★ NO SWEAT ★ NO PARSES ★ GOOD VIBES ★ NO LOGS ★ NO SWEAT ★ NO PARSES ★ GOOD VIBES ★ NO LOGS ★ NO SWEAT</p>
+  </div>
+
+  <section class="sec" id="parses" aria-labelledby="parses-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">OUR PARSES</span>
+        <h2 id="parses-h">We do keep score. Just not of that.</h2>
+        <p>The numbers that matter on a raid night, with the colours you know from the charts.</p>
+      </div>
+      <div class="parse-scroll">
+        <table class="parses">
+          <thead>
+            <tr><th scope="col">What we measure</th><th scope="col">Result</th><th scope="col">Parse</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Damage done</th><td>Enough to kill the boss</td><td><span class="parse p-grey">12</span></td></tr>
+            <tr><th scope="row">Standing in the fire</th><td>A few times. It was warm.</td><td><span class="parse p-green">37</span></td></tr>
+            <tr><th scope="row">Wipes laughed off</th><td>All of them</td><td><span class="parse p-orange">99</span></td></tr>
+            <tr><th scope="row">Banter per pull</th><td>Plenty</td><td><span class="parse p-gold">100</span></td></tr>
+            <tr><th scope="row">Times anyone opened the damage meter</th><td>0</td><td><span class="parse p-gold">100</span></td></tr>
+            <tr><th scope="row">Sweat produced</th><td>0 ml</td><td><span class="parse p-gold">100</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="combatlog" aria-labelledby="log-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">COMBAT LOG</span>
+        <h2 id="log-h">A typical raid night</h2>
+        <p>The only log we will ever share.</p>
+      </div>
+      <ol class="combatlog">
+        <li><time>20:00:00</time> Raid night begins. Snacks have been prepared.</li>
+        <li><time>20:04:12</time> Ready check: 9 of 10 ready. The tenth went to put the kettle on.</li>
+        <li><time>20:09:30</time> Pull.</li>
+        <li><time>20:11:02</time> Wipe. Nobody blamed anybody. Somebody blamed the fan.</li>
+        <li><time>20:11:05</time> Damage meter opened: 0 times.</li>
+        <li><time>20:15:40</time> Pull 2. Someone typed more than "+" in chat. Morale up 12%.</li>
+        <li><time>20:21:18</time> Boss defeated. Nobody linked a parse.</li>
+        <li><time>20:21:19</time> Everybody casts /dance.</li>
+        <li><time>20:22:00</time> Loot goes to whoever needs it, or whoever tells the best story.</li>
+        <li><time>22:00:00</time> Raid over. Sweat produced: 0 ml. Fan still spinning.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="join" aria-labelledby="nolog-h">
+    <div class="wrap">
+      <div class="join-grid">
+        <div class="sec-head">
+          <span class="tag">WHY NO LOGS</span>
+          <h2 id="nolog-h">We chase a good evening, not the charts</h2>
+          <p>Logs are great for guilds that race for the top. We play dungeons, 10-man raids and leveling, and the boss goes down when it goes down. If you want your night graded, there are plenty of guilds for that. If you want to laugh through a wipe, you will fit right in.</p>
+        </div>
+        <div class="invite">
+          <h3>Cool heads wanted</h3>
+          <p>Come and say hi on the Discord, or see who we are looking for right now.</p>
+          <div class="actions">
+            <a class="btn btn-sun" href="https://discord.gg/KnbXkrsn2S" target="_blank" rel="noopener">Join the Discord</a>
+            <a class="btn btn-ghost" href="recruitment.html">Recruitment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">HAPPY FAN CLUB · EST. 2016</p>
+    <p>A fan site, made by players. Not affiliated with or endorsed by Blizzard Entertainment or any other game maker. World of Warcraft, Hearthstone and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries. Other game names belong to their owners.</p>
+  </div>
+</footer>
