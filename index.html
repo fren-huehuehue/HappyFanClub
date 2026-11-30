@@ -9,145 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans:wght@400;600;800&display=swap">
-<style>
-/* Layout: the Discord banner, unrolled. Navy ground, the fan turning at the right of the name, then three bands that each take one blade's colour: coral for what the club made, teal for the Discord, yellow for joining. One dark look by choice: it is the club's own. */
-:root{
-  color-scheme: dark;
-  --navy:#13294B;
-  --navy-deep:#0D1D38;
-  --navy-lift:#1B3661;
-  --cream:#FFF4D6;
-  --coral:#FF6B6B;
-  --sun:#FFD23F;
-  --teal:#5EEAD4;
-  --soft:#B4C1DA;
-  --line:rgba(255,244,214,.16);
-  --f-display:"Bungee","Arial Black","Segoe UI Black",Impact,sans-serif;
-  --f-body:"Noto Sans","Segoe UI",system-ui,sans-serif;
-  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --wrap:1120px;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--cream);font:400 1.0625rem/1.6 var(--f-body)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-h1,h2,h3,p{margin:0}
-.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-
-/* top bar */
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.05rem/1 var(--f-display);letter-spacing:.02em}
-.brand svg{width:40px;height:40px;flex:none}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;color:var(--soft)}
-.top nav a:hover{color:var(--cream);background:var(--navy-lift)}
-
-/* hero */
-.hero{position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:32px;padding-block:40px 72px}
-.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
-.est{font:400 1rem/1 var(--f-display);letter-spacing:.3em;color:var(--sun)}
-.hero h1{font:400 clamp(2.9rem,8.4vw,6rem)/.95 var(--f-display);letter-spacing:.01em;text-wrap:balance}
-.lede{max-width:46ch;color:var(--soft);font-size:1.15rem}
-.dots{display:flex;gap:10px}
-.dots i{width:22px;height:22px;border-radius:50%}
-.dots i:nth-child(1){background:var(--coral)}
-.dots i:nth-child(2){background:var(--sun)}
-.dots i:nth-child(3){background:var(--teal)}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:999px;text-decoration:none;font:400 1rem/1.1 var(--f-display);letter-spacing:.03em;border:3px solid var(--navy-deep);transition:transform .12s ease, box-shadow .12s ease}
-.btn-sun{background:var(--sun);color:var(--navy);box-shadow:0 5px 0 var(--navy-deep)}
-.btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
-.btn:hover{transform:translateY(-2px)}
-.btn-sun:hover{box-shadow:0 7px 0 var(--navy-deep)}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy-deep)}
-.fan-stage{position:relative;display:grid;place-items:center;min-width:0}
-.fan-stage::before,.fan-stage::after{content:"";position:absolute;left:50%;top:50%;border:3px solid rgba(255,244,214,.1);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.fan-stage::before{width:128%;aspect-ratio:1}
-.fan-stage::after{width:158%;aspect-ratio:1}
-.fan{position:relative;width:min(100%,440px);height:auto;display:block}
-.blades{transform-box:view-box;transform-origin:256px 256px;animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.blades{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
-
-/* name band, the ring of the icon laid flat */
-.band{background:var(--cream);color:var(--navy);overflow:hidden;border-block:4px solid var(--navy-deep)}
-.band p{font:400 1.05rem/1 var(--f-display);letter-spacing:.14em;white-space:nowrap;padding-block:14px;text-align:center}
-
-/* sections */
-.sec .wrap{display:flex;flex-direction:column;gap:32px;padding-block:72px}
-.sec-head{display:flex;flex-direction:column;gap:12px;max-width:60ch}
-.tag{align-self:flex-start;font:400 .8rem/1 var(--f-display);letter-spacing:.16em;color:var(--navy);padding:8px 12px;border-radius:6px}
-.sec h2{font:400 clamp(1.9rem,4.6vw,3rem)/1.05 var(--f-display);text-wrap:balance}
-.sec-head p{color:var(--soft)}
-#made .tag{background:var(--coral)}
-#discord .tag{background:var(--teal)}
-#join .tag{background:var(--sun)}
-#discord{background:var(--navy-deep)}
-
-/* made in the club */
-.made-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-.feature{display:flex;flex-direction:column;gap:16px;background:var(--cream);color:var(--navy);border:4px solid var(--navy-deep);border-radius:18px;padding:28px;box-shadow:10px 10px 0 var(--coral);text-decoration:none;transition:transform .12s ease, box-shadow .12s ease}
-.feature:hover{transform:translate(-2px,-2px);box-shadow:13px 13px 0 var(--coral)}
-.feature h3{font:400 1.7rem/1.1 var(--f-display)}
-.feature .url{font:600 .95rem/1.2 var(--f-mono);overflow-wrap:anywhere}
-.tabard{width:112px;height:auto;display:block}
-.go{font:400 .95rem/1 var(--f-display);letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
-.go svg{width:16px;height:16px}
-.addons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.addons li{border-top:2px solid var(--line)}
-.addons li:last-child{border-bottom:2px solid var(--line)}
-.addon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:20px 4px;text-decoration:none}
-.addon h3{font:400 1.2rem/1.15 var(--f-display)}
-.addon p{grid-column:1;color:var(--soft);font-size:1rem}
-.addon .where{grid-row:1 / span 2;grid-column:2;font:400 .78rem/1 var(--f-display);letter-spacing:.08em;color:var(--coral);white-space:nowrap}
-a.addon:hover h3{color:var(--coral)}
-.addon .where.soon{color:var(--soft)}
-
-/* discord */
-.bots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.bot{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:20px;border-top:6px solid var(--teal)}
-.bot:nth-child(1){border-color:var(--coral)}
-.bot:nth-child(2){border-color:var(--sun)}
-.bot h3{font:400 1.35rem/1.1 var(--f-display)}
-.bot p{color:var(--soft)}
-.cmd{align-self:flex-start;font:600 .92rem/1.2 var(--f-mono);background:var(--navy);color:var(--cream);border:2px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
-
-/* join */
-.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.facts{margin:0;display:flex;flex-direction:column}
-.facts div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:16px;padding:16px 4px;border-top:2px solid var(--line)}
-.facts div:last-child{border-bottom:2px solid var(--line)}
-.facts dt{font:400 .85rem/1.4 var(--f-display);letter-spacing:.08em;color:var(--sun)}
-.facts dd{margin:0}
-.invite{display:flex;flex-direction:column;gap:18px;background:var(--navy-lift);border:4px solid var(--navy-deep);border-radius:18px;padding:28px;box-shadow:10px 10px 0 var(--sun)}
-.invite h3{font:400 1.5rem/1.1 var(--f-display)}
-.invite p{color:var(--soft)}
-
-footer{background:var(--navy-deep);border-top:4px solid var(--navy-lift)}
-footer .wrap{display:flex;flex-direction:column;gap:12px;padding-block:32px 40px;color:var(--soft);font-size:.9rem}
-footer .foot-name{font:400 1rem/1 var(--f-display);color:var(--cream);letter-spacing:.04em}
-footer p{max-width:80ch}
-
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:24px 56px}
-  .fan-stage{order:-1}
-  .fan{width:min(72%,300px)}
-  .made-grid,.join-grid{grid-template-columns:minmax(0,1fr)}
-  .bots{grid-template-columns:minmax(0,1fr)}
-  .sec .wrap{padding-block:56px}
-  .band p{letter-spacing:.08em;font-size:.9rem}
-}
-@media (max-width:480px){
-  .addon{grid-template-columns:minmax(0,1fr)}
-  .addon .where{grid-row:auto;grid-column:1}
-  .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
-  .feature,.invite{padding:22px;box-shadow:7px 7px 0 var(--coral)}
-  .invite{box-shadow:7px 7px 0 var(--sun)}
-}
-</style>
+<link rel="stylesheet" href="site.css">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -177,6 +39,7 @@ footer p{max-width:80ch}
       <a href="#made">Made in the club</a>
       <a href="#discord">Discord</a>
       <a href="#join">Join</a>
+      <a href="recruitment.html">Recruitment</a>
     </nav>
   </div>
 </header>
@@ -304,7 +167,14 @@ footer p{max-width:80ch}
           <div><dt>MAIN GAME</dt><dd>World of Warcraft</dd></div>
           <div><dt>REALM</dt><dd>PvE, Alliance</dd></div>
           <div><dt>WE PLAY</dt><dd>Dungeons, 10-man raids, leveling!</dd></div>
-          <div><dt>ASK FOR</dt><dd>Hodge Podge, in game</dd></div>
+          <div><dt>ASK IN GAME</dt><dd>
+            <ul class="people">
+              <li><b>Hodge Podge</b> <span>GM, Officer Retail</span></li>
+              <li><b>Daktor Nightshade</b> <span>Officer, GM Retail</span></li>
+              <li><b>Olde Bean</b> <span>Officer</span></li>
+            </ul>
+          </dd></div>
+          <div><dt>RECRUITING</dt><dd>People, preferably 30+. Rogues, Paladins and Priests most of all. <a href="recruitment.html">See recruitment</a></dd></div>
           <div><dt>ALSO</dt><dd>Hearthstone, Escape from Tarkov at times, and many more when the time comes</dd></div>
         </dl>
         <div class="invite">
