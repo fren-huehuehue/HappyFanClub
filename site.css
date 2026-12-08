@@ -1,4 +1,4 @@
-/* Layout: the Discord banner, unrolled. Navy ground, the fan turning at the right of the name, then three bands that each take one blade's colour: coral for what the club made, teal for the Discord, yellow for joining. One dark look by choice: it is the club's own. */
+/* Layout: the Discord banner, unrolled. Navy ground, the fan turning at the right of the name, then bands that each take one colour of the icon: coral for what the club made, teal for the Discord, cream for the people, yellow for joining. One dark look by choice: it is the club's own. */
 :root{
   color-scheme: dark;
   --navy:#13294B;
@@ -74,7 +74,8 @@ h1,h2,h3,p{margin:0}
 #made .tag,#wanted .tag{background:var(--coral)}
 #discord .tag{background:var(--teal)}
 #join .tag,#apply .tag{background:var(--sun)}
-#discord,#apply{background:var(--navy-deep)}
+#club .tag{background:var(--cream)}
+#discord,#apply,#join{background:var(--navy-deep)}
 
 /* made in the club */
 .made-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -103,6 +104,21 @@ a.addon:hover h3{color:var(--coral)}
 .bot h3{font:400 1.35rem/1.1 var(--f-display)}
 .bot p,.class-card p{color:var(--soft)}
 .cmd{align-self:flex-start;font:600 .92rem/1.2 var(--f-mono);background:var(--navy);color:var(--cream);border:2px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+
+/* the club: the GM and officers (stripe in their class colour, --cls), then a member in the spotlight */
+.crew{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.crew li{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 18px;background:var(--navy-lift);border-radius:12px;border-left:6px solid var(--cls,var(--teal))}
+.crew b{font:400 1.1rem/1.15 var(--f-display);overflow-wrap:anywhere}
+.crew span{color:var(--soft);font-size:.95rem}
+.spotlight{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:16px}
+.video{aspect-ratio:16/9;background:var(--navy-deep);border:4px solid var(--navy-deep);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--teal)}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.spot-copy{display:flex;flex-direction:column;gap:14px}
+#club .spot-copy .tag{background:var(--teal)}
+.spot-copy h3{font:400 clamp(1.6rem,3.4vw,2.3rem)/1.05 var(--f-display)}
+.spot-copy p{color:var(--soft)}
+.spot-copy .go{align-self:flex-start;color:var(--teal);text-decoration:none}
+.spot-copy .go:hover{text-decoration:underline}
 
 /* join */
 .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -163,6 +179,8 @@ footer p{max-width:80ch}
   .fan{width:min(72%,300px)}
   .made-grid,.join-grid{grid-template-columns:minmax(0,1fr)}
   .bots,.classes{grid-template-columns:minmax(0,1fr)}
+  .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spotlight{grid-template-columns:minmax(0,1fr)}
   .page-head .wrap{padding-block:24px 48px}
   .sec .wrap{padding-block:56px}
   .band p{letter-spacing:.08em;font-size:.9rem}
@@ -174,4 +192,7 @@ footer p{max-width:80ch}
   .combatlog li{grid-template-columns:minmax(0,1fr);gap:0}
   .feature,.invite{padding:22px;box-shadow:7px 7px 0 var(--coral)}
   .invite{box-shadow:7px 7px 0 var(--sun)}
+  .crew{gap:12px}
+  .crew li{padding:14px}
+  .video{box-shadow:7px 7px 0 var(--teal)}
 }
