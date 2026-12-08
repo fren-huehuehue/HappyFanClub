@@ -1,0 +1,38 @@
+# Once a day: read the guild's public page on Guilds Forever and write the roster into index.html
+# (tools/update_roster.py). Commits only when the roster changed, then asks GitHub Pages to build.
+# When the page cannot be read or looks wrong the run fails and the site keeps its last roster.
+name: Roster
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: roster
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the roster
+        run: python3 tools/update_roster.py
+      - name: Commit and publish when it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Roster unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update the roster from Guilds Forever"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Could not request a Pages build"
