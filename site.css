@@ -105,20 +105,19 @@ a.addon:hover h3{color:var(--coral)}
 .bot p,.class-card p{color:var(--soft)}
 .cmd{align-self:flex-start;font:600 .92rem/1.2 var(--f-mono);background:var(--navy);color:var(--cream);border:2px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
 
-/* the club: the GM and officers (stripe in their class colour, --cls), then a member in the spotlight */
+/* the club: written from the guild's Guilds Forever roster by tools/update_roster.py; stripe in the class colour (--cls) */
+.crew-group{display:flex;flex-direction:column;gap:14px}
+.crew-group h3{font:400 .9rem/1.2 var(--f-display);letter-spacing:.1em;color:var(--soft)}
 .crew{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .crew li{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 18px;background:var(--navy-lift);border-radius:12px;border-left:6px solid var(--cls,var(--teal))}
 .crew b{font:400 1.1rem/1.15 var(--f-display);overflow-wrap:anywhere}
 .crew span{color:var(--soft);font-size:.95rem}
-.spotlight{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:16px}
-.video{aspect-ratio:16/9;background:var(--navy-deep);border:4px solid var(--navy-deep);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--teal)}
-.video iframe{display:block;width:100%;height:100%;border:0}
-.spot-copy{display:flex;flex-direction:column;gap:14px}
-#club .spot-copy .tag{background:var(--teal)}
-.spot-copy h3{font:400 clamp(1.6rem,3.4vw,2.3rem)/1.05 var(--f-display)}
-.spot-copy p{color:var(--soft)}
-.spot-copy .go{align-self:flex-start;color:var(--teal);text-decoration:none}
-.spot-copy .go:hover{text-decoration:underline}
+.crew-sm{gap:12px}
+.crew-sm li{padding:12px 14px;background:transparent;border:2px solid var(--line);border-left:4px solid var(--cls,var(--teal))}
+.crew-sm b{font-size:.95rem}
+.crew-sm span{font-size:.88rem}
+.source{color:var(--soft);font-size:.9rem}
+.source a{color:var(--cream);font-weight:600}
 
 /* join */
 .join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -132,6 +131,7 @@ a.addon:hover h3{color:var(--coral)}
 .people li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .people b{font-weight:800}
 .people span{color:var(--soft);font-size:.95rem}
+.people li.more{display:block;color:var(--soft);font-size:.95rem}
 
 /* recruitment page */
 .page-head .wrap{display:flex;flex-direction:column;gap:22px;padding-block:40px 64px}
@@ -180,7 +180,6 @@ footer p{max-width:80ch}
   .made-grid,.join-grid{grid-template-columns:minmax(0,1fr)}
   .bots,.classes{grid-template-columns:minmax(0,1fr)}
   .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .spotlight{grid-template-columns:minmax(0,1fr)}
   .page-head .wrap{padding-block:24px 48px}
   .sec .wrap{padding-block:56px}
   .band p{letter-spacing:.08em;font-size:.9rem}
@@ -194,5 +193,4 @@ footer p{max-width:80ch}
   .invite{box-shadow:7px 7px 0 var(--sun)}
   .crew{gap:12px}
   .crew li{padding:14px}
-  .video{box-shadow:7px 7px 0 var(--teal)}
 }
