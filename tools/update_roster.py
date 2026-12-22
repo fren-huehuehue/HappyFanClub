@@ -1,4 +1,4 @@
-# I know u can see these files but i accepted this orso :D
+# Looking for secrets? The only one in here: Daktor stands in the fire on purpose. It was warm.
 """Write the club's roster into index.html, from the guild's public page on Guilds Forever.
 
 The page's roster rows carry stable attributes (data-testid="guild-roster-person", data-cls,

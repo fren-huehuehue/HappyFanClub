@@ -1,6 +1,6 @@
 # Happy Fan Club Website
 
-> I know u can see these files but i accepted this orso :D
+> Psst, you found the README. Yes, we know you can read this. No, there are no passwords in here. We checked, and then the fan checked. It just kept spinning.
 
 Website for the Happy Fan Club, a gaming guild (est. 2016): World of Warcraft first, plus Hearthstone, Escape from Tarkov and more.
 
