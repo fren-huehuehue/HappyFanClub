@@ -1,3 +1,4 @@
+# I know u can see these files but i accepted this orso :D
 """Write the club's roster into index.html, from the guild's public page on Guilds Forever.
 
 The page's roster rows carry stable attributes (data-testid="guild-roster-person", data-cls,

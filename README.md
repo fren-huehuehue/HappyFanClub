@@ -1,5 +1,7 @@
 # Happy Fan Club Website
 
+> I know u can see these files but i accepted this orso :D
+
 Website for the Happy Fan Club, a gaming guild (est. 2016): World of Warcraft first, plus Hearthstone, Escape from Tarkov and more.
 
 - Static site, no build: `index.html` is the homepage, `recruitment.html` the recruitment page, `tomuchsweat.html` the joke "raid logs" page (the logs link on the guild's profile points to https://happyfanclub.fun/tomuchsweat; not in the menu), `site.css` the styles of all pages; the logo is inline SVG in each page; `favicon.svg` is the fan.
