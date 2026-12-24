@@ -12,9 +12,9 @@
   // a page left open takes the decorations down by itself (setTimeout cannot wait longer than 24 days)
   if (!day && END - now < 2e9) setTimeout(function () { location.reload(); }, END - now + 1000);
 
-  var HAT = '<path d="M188 176C190 112 226 62 290 60C338 62 362 98 360 138C340 122 326 126 324 176Z" fill="#E5383B" stroke="#13294B" stroke-width="10" stroke-linejoin="round"/>' +
+  var HAT = '<path d="M188 176C188 96 214 42 272 40C342 40 386 82 390 138C366 112 336 116 324 176Z" fill="#E5383B" stroke="#13294B" stroke-width="10" stroke-linejoin="round"/>' +
     '<rect x="170" y="160" width="172" height="38" rx="19" fill="#fff" stroke="#13294B" stroke-width="10"/>' +
-    '<circle cx="360" cy="146" r="22" fill="#fff" stroke="#13294B" stroke-width="10"/>';
+    '<circle cx="392" cy="146" r="22" fill="#fff" stroke="#13294B" stroke-width="10"/>';
 
   function dress() {
     document.querySelectorAll('.fan, .brand svg').forEach(function (svg) {
