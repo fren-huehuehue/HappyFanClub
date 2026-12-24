@@ -1,8 +1,9 @@
 # Looking for secrets? The only one in here: Daktor stands in the fire on purpose. It was warm.
 """Write the club's roster into index.html, from the guild's public page on Guilds Forever.
 
-The page's roster rows carry stable attributes (data-testid="guild-roster-person", data-cls,
---class-color, data-avatar); its class names are hashed and change, so they are not used.
+The page shows 16 people at a time, but its embedded data (the self.__next_f.push scripts) holds
+the whole roster as a JSON list called "entries": name, class, spec, rank. That list is what is
+read here; the number of members shown on the page is the check that nobody is missing.
 Everything between the roster markers in index.html is replaced. The file is only written when
 the roster changed; when the page cannot be read or looks wrong the script stops with exit code 1
 and leaves the last good roster in place.
@@ -11,10 +12,10 @@ and leaves the last good roster in place.
   python tools/update_roster.py page.html    read a saved copy of the page instead
 """
 import html
+import json
 import re
 import sys
 import urllib.request
-from html.parser import HTMLParser
 from pathlib import Path
 
 GUILD_URL = "https://guildsforever.com/guilds/happy-fan-club"
@@ -25,42 +26,11 @@ END = "<!-- roster:end -->"
 NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 
 
-class RosterParser(HTMLParser):
-    """Collects one entry per roster row: name, rank, spec, class colour."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.people = []
-        self.row = None
-        self.depth = 0
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if self.row is None:
-            if tag == "li" and a.get("data-testid") == "guild-roster-person":
-                colour = re.search(r"--class-color:\s*(#[0-9A-Fa-f]{3,8})", a.get("style") or "")
-                self.row = {"cls": a.get("data-cls", ""), "colour": colour.group(1) if colour else "",
-                            "spec": "", "name": "", "rank": ""}
-                self.depth = 1
-            return
-        if tag == "li":
-            self.depth += 1
-        if a.get("data-avatar") and not self.row["spec"]:
-            # "spec" avatar: "Protection Warrior"; "class" avatar when no spec is set: "Druid".
-            self.row["spec"] = a.get("title", "")
-        elif tag in ("a", "span") and a.get("title") and not self.row["name"] and self.row["spec"]:
-            # The name element: its title is "Name" or "Name · Rank".
-            parts = a["title"].split(" · ", 1)
-            self.row["name"] = parts[0].strip()
-            self.row["rank"] = parts[1].strip() if len(parts) > 1 else ""
-
-    def handle_endtag(self, tag):
-        if self.row is not None and tag == "li":
-            self.depth -= 1
-            if self.depth == 0:
-                if self.row["name"]:
-                    self.people.append(self.row)
-                self.row = None
+CLASS_COLOURS = {
+    "deathknight": "#C41E3A", "demonhunter": "#A330C9", "druid": "#FF7C0A", "evoker": "#33937F",
+    "hunter": "#AAD372", "mage": "#3FC7EB", "monk": "#00FF98", "paladin": "#F48CBA", "priest": "#FFFFFF",
+    "rogue": "#FFF468", "shaman": "#0070DD", "warlock": "#8788EE", "warrior": "#C69B6D",
+}
 
 
 def fetch(url):
@@ -69,18 +39,49 @@ def fetch(url):
         return resp.read().decode("utf-8")
 
 
+def page_data(page):
+    """The page's embedded data: the string pieces of all self.__next_f.push([1, "..."]) calls."""
+    pieces = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page)
+    return "".join(json.loads(p) for p in pieces)
+
+
+def roster_entries(data):
+    """The "entries" list whose items are people (a name, a class and a rank)."""
+    for m in re.finditer(r'"entries":(?=\[)', data):
+        try:
+            entries, _ = json.JSONDecoder().raw_decode(data, m.end())
+        except ValueError:
+            continue
+        if entries and all(isinstance(e, dict) and {"name", "class", "rank"} <= e.keys() for e in entries):
+            return entries
+    sys.exit("Roster list not found in the page data; nothing written.")
+
+
+def text_of(value):
+    """A field as text; null and the page's "$undefined" count as empty."""
+    return value.strip() if isinstance(value, str) and value != "$undefined" else ""
+
+
+def person(entry):
+    cls, spec = text_of(entry["class"]), text_of(entry.get("spec"))
+    rank = text_of(entry["rank"])
+    # "feral_cat" is a spec with a variant: "Feral (Cat)". The plain "Member" rank says nothing, so it is left out.
+    spec = re.sub(r"_(.+)", r" (\1)", spec)
+    return {"name": text_of(entry["name"]), "rank": "" if rank == "Member" else rank,
+            "spec": f"{spec} {cls}".replace("-", " ").strip().title(),
+            "colour": CLASS_COLOURS.get(cls.replace("-", ""), "")}
+
+
 def read_roster(page):
-    parser = RosterParser()
-    parser.feed(page)
     seen, people = set(), []
-    for p in parser.people:
-        if p["name"] not in seen:
+    for p in map(person, roster_entries(page_data(page))):
+        if p["name"] and p["name"] not in seen:
             seen.add(p["name"])
             people.append(p)
-    meta = re.search(r'data-testid="guild-roster-meta"[^>]*>\s*(\d+) on the roster', page)
-    if not meta:
+    shown = re.search(r'data-testid="guild-number-members".*?<b>(\d+)</b>', page, re.S)
+    if not shown:
         sys.exit("Roster count not found on the page; nothing written.")
-    expected = int(meta.group(1))
+    expected = int(shown.group(1))
     if len(people) != expected:
         sys.exit(f"Read {len(people)} people but the page says {expected}; nothing written.")
     if not any(p["rank"] == "Guild Master" for p in people):
