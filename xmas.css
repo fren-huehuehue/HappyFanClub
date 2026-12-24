@@ -1,0 +1,21 @@
+/* Christmas dress: everything hangs on html.xmas, which xmas.js only sets up to and including 1 January 2027 */
+.xmas{--coral:#FF5C5C;--teal:#4CC98A}
+.xmas .blades use:nth-of-type(1),.xmas .brand use:nth-of-type(1){fill:#E5383B}
+.xmas .blades use:nth-of-type(3),.xmas .brand use:nth-of-type(3){fill:#2FA36B}
+.xmas .fan,.xmas .brand svg{overflow:visible}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* string of lights along the top: the wire with every bulb, and a glow that hops between them */
+.xmas .top{position:relative;padding-top:30px}
+.xmas .top::before,.xmas .top::after{content:"";position:absolute;inset:0 0 auto;height:44px;pointer-events:none;background:repeat-x 50% 0/200px 44px}
+.xmas .top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44'%3E%3Cpath d='M0 3Q50 31 100 3Q150 31 200 3' fill='none' stroke='%232FA36B' stroke-width='3'/%3E%3Cellipse cx='25' cy='22' rx='6' ry='9' fill='%23FF5C5C'/%3E%3Cellipse cx='75' cy='22' rx='6' ry='9' fill='%23FFD23F'/%3E%3Cellipse cx='125' cy='22' rx='6' ry='9' fill='%234CC98A'/%3E%3Cellipse cx='175' cy='22' rx='6' ry='9' fill='%23FFF4D6'/%3E%3C/svg%3E")}
+.xmas .top::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44'%3E%3Ccircle cx='25' cy='23' r='17' fill='%23FF5C5C' opacity='.35'/%3E%3Ccircle cx='125' cy='23' r='17' fill='%234CC98A' opacity='.35'/%3E%3C/svg%3E");animation:twinkle 2.4s steps(1) infinite}
+@keyframes twinkle{50%{background-position:calc(50% + 50px) 0;filter:hue-rotate(50deg)}}
+
+/* snow lying on the name band and on the two cards */
+.xmas .hero,.xmas .page-head{position:relative}
+.xmas .hero::after,.xmas .page-head::after{content:"";position:absolute;inset:auto 0 -1px;height:34px;pointer-events:none;background:repeat-x 50% 100%/480px 34px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V20C60 2 110 4 170 18S290 34 350 16S440 26 480 20V34Z' fill='%23FFF4D6'/%3E%3C/svg%3E")}
+.xmas .band{border-top:0}
+.xmas .feature,.xmas .invite{position:relative}
+.xmas .feature::before,.xmas .invite::before{content:"";position:absolute;inset:-14px 14px auto;height:30px;pointer-events:none;border-radius:14px 14px 0 0;background:repeat-x 0 0/120px 30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0 0H120V14C112 14 110 24 100 24S90 15 80 15S68 29 57 29S46 16 36 16S26 22 17 22S8 14 0 14Z' fill='%23fff'/%3E%3C/svg%3E");filter:drop-shadow(0 2px 0 #B4C1DA)}
+@media (prefers-reduced-motion:reduce){.xmas .top::after{animation:none}}

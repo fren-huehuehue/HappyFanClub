@@ -9,6 +9,7 @@ Website for the Happy Fan Club, a gaming guild (est. 2016): World of Warcraft fi
 - The three "Ask in game" contacts (with their Retail roles) are in the Join section of `index.html` and in `recruitment.html`, by hand.
 - Recruitment needs change: update the classes, the text and the date in `recruitment.html` (also its band and description) and the RECRUITING line in the Join section of `index.html`.
 - Look: the club's Discord icon and banners. Navy `#13294B`, cream `#FFF4D6`, coral `#FF6B6B`, yellow `#FFD23F`, teal `#5EEAD4`; Bungee for display, Noto Sans for text. Both fonts are served from `fonts/` (`@font-face` at the top of `site.css`, OFL licences next to them), not from Google.
+- Christmas dress (2026): `xmas.js` and `xmas.css`, loaded by all pages, show snow, lights and a Santa hat up to and including 1 January 2027 (Dutch time) and then do nothing. Check a day with `?day=2027-01-02` behind the address. After that date both files and their two lines in each page can go, or move the dates in `xmas.js` for a next year.
 - Preview: open `index.html` in a browser.
 - Live at https://happyfanclub.fun (GitHub Pages, `main` / root, `CNAME`); the tabard designer lives at `tabard.happyfanclub.fun`.
 
