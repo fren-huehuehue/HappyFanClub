@@ -3,7 +3,7 @@
 
 The page shows 16 people at a time, but its embedded data (the self.__next_f.push scripts) holds
 the whole roster as a JSON list called "entries": name, class, spec, rank. That list is what is
-read here; the number of members shown on the page is the check that nobody is missing.
+read here; the number of members in the page description is the check that nobody is missing.
 Everything between the roster markers in index.html is replaced. The file is only written when
 the roster changed; when the page cannot be read or looks wrong the script stops with exit code 1
 and leaves the last good roster in place.
@@ -78,7 +78,7 @@ def read_roster(page):
         if p["name"] and p["name"] not in seen:
             seen.add(p["name"])
             people.append(p)
-    shown = re.search(r'data-testid="guild-number-members".*?<b>(\d+)</b>', page, re.S)
+    shown = re.search(r"\bMembers: (\d+)", page)  # in the page description; the big number on the page counts all characters in game
     if not shown:
         sys.exit("Roster count not found on the page; nothing written.")
     expected = int(shown.group(1))
@@ -112,7 +112,7 @@ def build(people, nl):
 
     gm_names = " and ".join(html.escape(p["name"]) for p in gms)
     officer_word = "officer helps" if len(officers) == 1 else "officers help"
-    intro = (f"{number(len(people)).capitalize()} of us on the roster. {gm_names} "
+    intro = (f"{number(len(people)).capitalize()} characters on the roster, alts included. {gm_names} "
              f"{'leads' if len(gms) == 1 else 'lead'} the club and {number(len(officers))} {officer_word} "
              f"keep it running. Any of them can help you out in game.")
 
