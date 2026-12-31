@@ -1,4 +1,4 @@
-/* New Year dress: everything hangs on html.newyear, which newyear.js only sets up to and including 5 January 2027 */
+/* New Year dress: everything hangs on html.newyear, which newyear.js only sets from 1 up to and including 5 January 2027 */
 .newyear .fan,.newyear .brand svg{overflow:visible}
 
 /* fireworks behind the text of the top section */

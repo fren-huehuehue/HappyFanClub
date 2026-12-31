@@ -1,10 +1,11 @@
-/* New Year dress for all pages. Shows up to and including 5 January 2027 (Dutch time); from 6 January the site is its normal self again.
+/* New Year dress for all pages. Shows from 1 January 2027 0:00 up to and including 5 January (Dutch time), after the Christmas dress of xmas.js; from 6 January the site is its normal self again.
    Nothing to switch off by hand. Look at another day with ?day=2027-01-06 behind the address. */
 (function () {
+  var START = Date.parse('2027-01-01T00:00:00+01:00');
   var END = Date.parse('2027-01-06T00:00:00+01:00');
   var day = /[?&]day=(\d{4}-\d\d-\d\d)/.exec(location.search);
   var now = day ? Date.parse(day[1] + 'T12:00:00+01:00') : Date.now();
-  if (!(now < END)) return;
+  if (!(now >= START && now < END)) return;
 
   document.documentElement.classList.add('newyear');
   // a page left open takes the decorations down by itself (setTimeout cannot wait longer than 24 days)
