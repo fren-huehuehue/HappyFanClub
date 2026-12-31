@@ -1,4 +1,4 @@
-/* New Year dress for all pages, on Dutch time: "Fijne jaarwisseling" with a clock until 1 January 2027 0:00, then "Happy New Year" with fireworks
+/* New Year dress for all pages, on Dutch time: "See you next year" with a clock until 1 January 2027 0:00, then "Happy New Year" with fireworks
    up to and including 5 January; from 6 January the site is its normal self again. Nothing to switch by hand.
    Look at another day with ?day=2026-12-31, ?day=2027-01-01 or ?day=2027-01-06 behind the address. */
 (function () {
@@ -15,7 +15,7 @@
 
   // one of these under the wish, picked at random at every visit
   var BANTER = eve ? [
-    'That is Dutch for: see you next year, and keep all your fingers.',
+    'Have a good one tonight, and keep all your fingers.',
     'We don\'t say happy new year before midnight. That is how you wipe the raid.',
     'Step one: oliebollen. Step two: regret. Step three: more oliebollen.',
     'That one rocket? Somebody always pulls too early.',
@@ -44,9 +44,8 @@
     });
     var est = document.querySelector('.est');
     if (est && est.textContent === 'EST. 2016') {
-      est.textContent = eve ? 'FIJNE JAARWISSELING' : 'HAPPY NEW YEAR';
-      if (eve) est.lang = 'nl';
-      document.querySelector('.band p').textContent = Array(6).fill((eve ? 'FIJNE JAARWISSELING' : 'HAPPY 2027') + ' ★ HAPPY FAN CLUB').join(' ★ ');
+      est.textContent = eve ? 'SEE YOU NEXT YEAR' : 'HAPPY NEW YEAR';
+      document.querySelector('.band p').textContent = Array(6).fill((eve ? 'SEE YOU NEXT YEAR' : 'HAPPY 2027') + ' ★ HAPPY FAN CLUB').join(' ★ ');
       var line = document.createElement('p');
       line.className = 'banter';
       line.textContent = BANTER[Math.floor(Math.random() * BANTER.length)];
