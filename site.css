@@ -104,11 +104,15 @@ a.addon:hover h3{color:var(--coral)}
 
 /* discord */
 .bots,.classes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.bots{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* five bots: three on the first row, two wider ones below */
+.bots{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bots .bot{grid-column:span 2}
+.bots .bot:nth-child(n+4){grid-column:span 3}
 .bot,.class-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:20px;border-top:6px solid var(--teal)}
 .bot:nth-child(1),.class-card:nth-child(1){border-color:var(--coral)}
 .bot:nth-child(2),.class-card:nth-child(2){border-color:var(--sun)}
 .bot:nth-child(4){border-color:var(--cream)}
+.bot:nth-child(5){border-color:var(--coral)}
 .bot h3{font:400 1.35rem/1.1 var(--f-display)}
 .bot p,.class-card p{color:var(--soft)}
 .cmd{align-self:flex-start;font:600 .92rem/1.2 var(--f-mono);background:var(--navy);color:var(--cream);border:2px solid var(--line);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
@@ -187,6 +191,7 @@ footer p{max-width:80ch}
   .fan{width:min(72%,300px)}
   .made-grid,.join-grid{grid-template-columns:minmax(0,1fr)}
   .bots,.classes{grid-template-columns:minmax(0,1fr)}
+  .bots .bot,.bots .bot:nth-child(n+4){grid-column:auto}
   .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
   .page-head .wrap{padding-block:24px 48px}
   .sec .wrap{padding-block:56px}
