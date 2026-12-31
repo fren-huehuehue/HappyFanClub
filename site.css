@@ -33,7 +33,7 @@ h1,h2,h3,p{margin:0}
 /* top bar */
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.05rem/1 var(--f-display);letter-spacing:.02em}
-.brand svg{width:40px;height:40px;flex:none}
+.brand img{width:64px;height:64px;flex:none}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;color:var(--soft)}
 .top nav a:hover{color:var(--cream);background:var(--navy-lift)}

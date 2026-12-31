@@ -1,5 +1,5 @@
-/* New Year dress: everything hangs on html.newyear, which newyear.js only sets from 1 up to and including 5 January 2027 */
-.newyear .fan,.newyear .brand svg{overflow:visible}
+/* New Year dress: everything hangs on html.newyear, which newyear.js only sets up to and including 5 January 2027 */
+.newyear .fan{overflow:visible}
 
 /* fireworks behind the text of the top section */
 .newyear .hero,.newyear .page-head{position:relative}
@@ -9,3 +9,7 @@
 /* party flags along the top, in the colours of the fan */
 .newyear .top{position:relative;padding-top:34px}
 .newyear .top::before{content:"";position:absolute;inset:0 0 auto;height:44px;pointer-events:none;background:repeat-x 50% 0/200px 44px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 44'%3E%3Cg stroke='%230D1D38' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 7L41 14L22 38Z' fill='%23FF6B6B'/%3E%3Cpath d='M59 14L91 7L78 38Z' fill='%23FFD23F'/%3E%3Cpath d='M109 7L141 14L122 38Z' fill='%235EEAD4'/%3E%3Cpath d='M159 14L191 7L178 38Z' fill='%23FFF4D6'/%3E%3C/g%3E%3Cpath d='M0 3Q50 27 100 3Q150 27 200 3' fill='none' stroke='%23FFF4D6' stroke-width='3'/%3E%3C/svg%3E")}
+
+/* a line of banter under the wish, and the clock on New Year's Eve */
+.banter{max-width:46ch;margin-top:-8px;font-weight:600}
+.countdown{font:400 1.35rem/1 var(--f-display);color:var(--teal);font-variant-numeric:tabular-nums}
