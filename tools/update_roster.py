@@ -11,6 +11,7 @@ and leaves the last good roster in place.
   python tools/update_roster.py              fetch the page and update index.html
   python tools/update_roster.py page.html    read a saved copy of the page instead
 """
+import difflib
 import html
 import json
 import re
@@ -72,9 +73,19 @@ def person(entry):
             "colour": CLASS_COLOURS.get(cls.replace("-", ""), "")}
 
 
+def typed_twice(entry, entries):
+    """Typed by hand on Guilds Forever while the game has the same class under (almost) the same name: a leftover with a typo."""
+    return entry.get("origin") == "hand" and any(
+        e.get("origin") == "game" and e["class"] == entry["class"]
+        and difflib.SequenceMatcher(None, text_of(e["name"]).casefold(), text_of(entry["name"]).casefold()).ratio() > .9
+        for e in entries)
+
+
 def read_roster(page):
+    entries = roster_entries(page_data(page))
+    doubles = {text_of(e["name"]) for e in entries if typed_twice(e, entries)}
     seen, people = set(), []
-    for p in map(person, roster_entries(page_data(page))):
+    for p in map(person, entries):
         if p["name"] and p["name"] not in seen:
             seen.add(p["name"])
             people.append(p)
@@ -86,7 +97,7 @@ def read_roster(page):
         sys.exit(f"Read {len(people)} people but the page says {expected}; nothing written.")
     if not any(p["rank"] == "Guild Master" for p in people):
         sys.exit("No Guild Master found; nothing written.")
-    return people
+    return [p for p in people if p["name"] not in doubles]
 
 
 def number(n):
