@@ -24,6 +24,8 @@ USER_AGENT = "Mozilla/5.0 (compatible; HappyFanClubRoster/1.0; +https://happyfan
 INDEX = Path(__file__).resolve().parent.parent / "index.html"
 START = "<!-- roster:start"
 END = "<!-- roster:end -->"
+# The officers on the site, by character name; the Officer rank in game is not used.
+OFFICERS = {"Daktor Nightshade", "Skaði Æsgeir"}
 NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 
 
@@ -65,10 +67,14 @@ def text_of(value):
 
 def person(entry):
     cls, spec = text_of(entry["class"]), text_of(entry.get("spec"))
-    rank = text_of(entry["rank"])
+    name, rank = text_of(entry["name"]), text_of(entry["rank"])
+    if name in OFFICERS:
+        rank = "Officer"
+    elif "officer" in rank.lower():
+        rank = "Member"
     # "feral_cat" is a spec with a variant: "Feral (Cat)". The plain "Member" rank says nothing, so it is left out.
     spec = re.sub(r"_(.+)", r" (\1)", spec)
-    return {"name": text_of(entry["name"]), "rank": "" if rank == "Member" else rank,
+    return {"name": name, "rank": "" if rank == "Member" else rank,
             "spec": f"{spec} {cls}".replace("-", " ").strip().title(),
             "colour": CLASS_COLOURS.get(cls.replace("-", ""), "")}
 
