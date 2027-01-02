@@ -9,7 +9,8 @@ Website for the Happy Fan Club, a gaming guild (est. 2016): World of Warcraft fi
 - The three "Ask in game" contacts (with their Retail roles) are in the Join section of `index.html` and in `recruitment.html`, by hand.
 - Recruitment needs change: update the classes, the text and the date in `recruitment.html` (also its band and description) and the RECRUITING line in the Join section of `index.html`.
 - Look: the club's Discord icon and banners. Navy `#13294B`, cream `#FFF4D6`, coral `#FF6B6B`, yellow `#FFD23F`, teal `#5EEAD4`; Bungee for display, Noto Sans for text. Both fonts are served from `fonts/` (`@font-face` at the top of `site.css`, OFL licences next to them), not from Google.
-- New Year dress, loaded by all pages, on Dutch time: `newyear.js` + `newyear.css` say "See you next year" with a clock until 1 January 2027 0:00 and "Happy New Year" with fireworks up to and including 5 January, each with a random line of banter (list in `newyear.js`), then the normal site. Check a day with `?day=2026-12-31`, `?day=2027-01-01` or `?day=2027-01-06` behind the address. Afterwards both files and their two lines in each page can go, or move the dates for a next year. The Christmas dress of 2026 (snow, lights, Santa hat) is `xmas.js` and `xmas.css` in commit 1cc73c6.
+- Banter: `banter.js` puts a random line under "EST. 2016" on the homepage; the list is in that file.
+- Holiday dresses, to bring back with new dates: New Year (flags, party hat, clock, fireworks) is `newyear.js` and `newyear.css` in commit 18607c1, Christmas (snow, lights, Santa hat) is `xmas.js` and `xmas.css` in commit 1cc73c6.
 - Preview: open `index.html` in a browser.
 - Live at https://happyfanclub.fun (GitHub Pages, `main` / root, `CNAME`); the tabard designer lives at `tabard.happyfanclub.fun`.
 

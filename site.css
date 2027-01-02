@@ -44,6 +44,7 @@ h1,h2,h3,p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:32px;padding-block:40px 72px}
 .hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
 .est{font:400 1rem/1 var(--f-display);letter-spacing:.3em;color:var(--sun)}
+.banter{max-width:46ch;margin-top:-8px;font-weight:600}
 .hero h1,.page-head h1{font:400 clamp(2.9rem,8.4vw,6rem)/.95 var(--f-display);letter-spacing:.01em;text-wrap:balance}
 .lede{max-width:46ch;color:var(--soft);font-size:1.15rem}
 .dots{display:flex;gap:10px}
